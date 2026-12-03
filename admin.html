@@ -12,40 +12,50 @@
   <section class="panel connection-panel">
     <div class="panel-heading"><div><span class="eyebrow">01 / اتصال امن</span><h2>اتصال به مخزن GitHub</h2></div><span class="status-pill" id="connection-status">متصل نشده</span></div>
     <div class="form-grid three-col">
-      <label>نام کاربری / سازمان<input id="repo-owner" autocomplete="off" placeholder="مثلاً arak-university"></label>
-      <label>نام مخزن<input id="repo-name" autocomplete="off" placeholder="مثلاً cs-association"></label>
+      <label>نام کاربری / سازمان<input id="repo-owner" autocomplete="off" placeholder="مثلاً parhamashorian"></label>
+      <label>نام مخزن<input id="repo-name" autocomplete="off" placeholder="مثلاً arakut-cs-association"></label>
       <label>شاخه (Branch)<input id="repo-branch" autocomplete="off" value="main"></label>
     </div>
     <label class="token-label">توکن دسترسی شخصی GitHub <input id="github-token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-    <div class="connection-actions"><button class="btn btn-primary" id="connect-btn">بررسی اتصال</button><button class="btn btn-ghost" id="disconnect-btn" type="button">پاک‌کردن توکن</button><span class="hint">توکن فقط در حافظه همین زبانه نگهداری می‌شود و در سایت ذخیره نخواهد شد.</span></div>
+    <div class="connection-actions"><button class="btn btn-primary" id="connect-btn" type="button">بررسی اتصال</button><button class="btn btn-ghost" id="disconnect-btn" type="button">پاک‌کردن توکن</button><span class="hint">توکن فقط در حافظه همین زبانه نگهداری می‌شود و در سایت ذخیره نخواهد شد.</span></div>
     <p class="security-note"><span>◆</span> برای ساخت توکن Fine-grained، فقط همین مخزن را انتخاب کن و مجوز <b>Contents: Read and write</b> بده. نیازی به دسترسی کامل حساب نیست.</p>
   </section>
 
   <div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت">
-    <button class="admin-tab active" data-tab="gallery" role="tab" aria-selected="true">▧ <span>گالری تصاویر</span></button>
-    <button class="admin-tab" data-tab="articles" role="tab" aria-selected="false">▤ <span>مقالات</span></button>
-    <button class="admin-tab" data-tab="team" role="tab" aria-selected="false">◉ <span>اعضای انجمن</span></button>
+    <button class="admin-tab active" data-tab="gallery" role="tab" aria-selected="true" type="button">▧ <span>گالری رسانه</span></button>
+    <button class="admin-tab" data-tab="articles" role="tab" aria-selected="false" type="button">▤ <span>مقالات</span></button>
+    <button class="admin-tab" data-tab="team" role="tab" aria-selected="false" type="button">◉ <span>اعضای انجمن</span></button>
   </div>
 
   <section class="panel editor-panel active" id="tab-gallery" role="tabpanel">
-    <div class="panel-heading"><div><span class="eyebrow">02 / Media library</span><h2>افزودن تصویر به گالری</h2><p>تصویر پس از ثبت در مخزن سایت ذخیره و در صفحه گالری نمایش داده می‌شود.</p></div><span class="panel-icon">▧</span></div>
+    <div class="panel-heading"><div><span class="eyebrow">02 / Media library</span><h2 id="gallery-form-heading">افزودن عکس یا ویدیو به گالری</h2><p>رسانه در مخزن سایت ذخیره می‌شود و در صفحه گالری قابل مشاهده خواهد بود.</p></div><span class="panel-icon">▧</span></div>
     <form id="gallery-form" class="editor-form">
-      <div class="form-grid"><label>عنوان تصویر<input name="title" required maxlength="90" placeholder="مثلاً کارگاه هوش مصنوعی"></label><label>دسته‌بندی<input name="category" maxlength="40" placeholder="کارگاه، رویداد، دورهمی…"></label></div>
-      <label class="upload-zone" for="gallery-file"><input id="gallery-file" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><span class="upload-symbol">＋</span><b>تصویر را انتخاب کن</b><small>PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label>
-      <div class="form-end"><span class="hint">پیشنهاد: تصاویر با عرض حداقل ۱۲۰۰ پیکسل</span><button class="btn btn-primary" type="submit">آپلود و انتشار تصویر <span>←</span></button></div>
+      <input type="hidden" name="editId" id="gallery-edit-id">
+      <div class="form-grid"><label>عنوان رسانه<input name="title" required maxlength="90" placeholder="مثلاً کارگاه هوش مصنوعی"></label><label>دسته‌بندی<input name="category" maxlength="40" placeholder="کارگاه، رویداد، دورهمی…"></label></div>
+      <div class="form-grid"><label>نوع رسانه<select name="mediaType" id="gallery-media-type"><option value="image">تصویر</option><option value="video">ویدیو</option></select></label><label class="upload-zone compact media-file-zone" for="gallery-file"><input id="gallery-file" name="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><b id="gallery-file-prompt">انتخاب تصویر</b><small id="gallery-file-help">PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label></div>
+      <p class="hint edit-file-hint" id="gallery-edit-file-hint" hidden>برای ویرایش عنوان یا دسته‌بندی، انتخاب فایل جدید ضروری نیست. در صورت انتخاب فایل، رسانه قبلی با فایل جدید جایگزین می‌شود.</p>
+      <div class="form-end"><span class="hint">ویدیو: MP4 یا WebM · حداکثر ۲۰ مگابایت</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="gallery-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="gallery-submit">آپلود و انتشار در گالری <span>←</span></button></div></div>
     </form>
+    <div class="management-divider"></div>
+    <div class="management-heading"><div><h3>مدیریت گالری</h3><p>رسانه‌های منتشرشده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="gallery">بارگذاری مجدد</button></div>
+    <div class="management-list" id="gallery-management-list"><div class="management-placeholder">برای نمایش رسانه‌ها ابتدا به GitHub متصل شو.</div></div>
   </section>
 
   <section class="panel editor-panel" id="tab-articles" role="tabpanel" hidden>
-    <div class="panel-heading"><div><span class="eyebrow">03 / Knowledge base</span><h2>انتشار مقاله جدید</h2><p>عنوان، مشخصات و متن مقاله را وارد کن؛ متن با حفظ پاراگراف‌بندی نمایش داده می‌شود.</p></div><span class="panel-icon">▤</span></div>
+    <div class="panel-heading"><div><span class="eyebrow">03 / Knowledge base</span><h2 id="article-form-heading">انتشار مقاله جدید</h2><p>عنوان، مشخصات و متن مقاله را وارد کن؛ متن با حفظ پاراگراف‌بندی نمایش داده می‌شود.</p></div><span class="panel-icon">▤</span></div>
     <form id="article-form" class="editor-form">
+      <input type="hidden" name="editId" id="article-edit-id">
       <div class="form-grid"><label>عنوان مقاله<input name="title" required maxlength="120" placeholder="عنوان مقاله"></label><label>نویسنده / واحد<input name="author" maxlength="70" placeholder="مثلاً تحریریه انجمن"></label></div>
       <div class="form-grid"><label>دسته‌بندی<input name="category" maxlength="40" placeholder="هوش مصنوعی، برنامه‌نویسی…"></label><label>تاریخ انتشار<input name="date" type="date"></label></div>
       <label>خلاصه مقاله<textarea name="excerpt" rows="2" maxlength="240" placeholder="یک معرفی کوتاه برای کارت مقاله"></textarea></label>
       <label>متن مقاله<textarea name="body" rows="9" required placeholder="متن کامل مقاله را اینجا بنویس…"></textarea></label>
-      <label class="upload-zone compact" for="article-cover"><input id="article-cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b>تصویر شاخص (اختیاری)</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="article-cover-name">هنوز فایلی انتخاب نشده</span></label>
-      <div class="form-end"><span class="hint">مقاله بلافاصله پس از ثبت روی سایت قابل مشاهده است.</span><button class="btn btn-primary" type="submit">انتشار مقاله <span>←</span></button></div>
+      <label class="upload-zone compact" for="article-cover"><input id="article-cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b id="article-cover-prompt">تصویر شاخص (اختیاری)</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="article-cover-name">هنوز فایلی انتخاب نشده</span></label>
+      <label class="inline-check" id="article-remove-cover-wrap" hidden><input type="checkbox" name="removeCover" id="article-remove-cover"> حذف تصویر شاخص فعلی</label>
+      <div class="form-end"><span class="hint">در حالت ویرایش، فایل تصویر اختیاری است.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="article-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="article-submit">انتشار مقاله <span>←</span></button></div></div>
     </form>
+    <div class="management-divider"></div>
+    <div class="management-heading"><div><h3>مدیریت مقالات</h3><p>مقاله‌های منتشرشده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="articles">بارگذاری مجدد</button></div>
+    <div class="management-list" id="article-management-list"><div class="management-placeholder">برای نمایش مقالات ابتدا به GitHub متصل شو.</div></div>
   </section>
 
   <section class="panel editor-panel" id="tab-team" role="tabpanel" hidden>
@@ -58,6 +68,6 @@
     </form>
   </section>
   <div class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></div>
-  <p class="admin-footnote">این پنل یک رابط استاتیک است؛ احراز دسترسی و ثبت تغییرات توسط GitHub API انجام می‌شود. از توکن شخصی روی سیستم مطمئن استفاده کن.</p>
+  <p class="admin-footnote">این پنل یک رابط استاتیک است؛ احراز دسترسی و ثبت تغییرات توسط GitHub API انجام می‌شود. از توکن شخصی فقط روی دستگاه قابل اعتماد استفاده کن.</p>
 </main>
 </body></html>
