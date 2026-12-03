@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d1c">
+  <meta name="robots" content="noindex,nofollow"><title>پنل مدیریت | انجمن علمی کامپیوتر</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="styles.css"><script defer src="config.js"></script><script defer src="admin.js"></script>
+</head>
+<body class="admin-body"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="admin-topbar"><a class="brand" href="index.html"><img src="assets/logo-white.webp" alt="لوگوی انجمن علمی کامپیوتر دانشگاه صنعتی اراک"><span><b>مدیریت انجمن</b><small>دانشگاه صنعتی اراک</small></span></a><a href="index.html" class="back-link">مشاهده وب‌سایت <span>↗</span></a></header>
+<main class="admin-wrap">
+  <section class="admin-intro"><span class="eyebrow"><i></i> پنل اختصاصی مدیران</span><h1>اتاق کنترل <span class="gradient-text">انجمن</span></h1><p>محتوای سایت را مدیریت کن؛ هر ذخیره، به‌صورت یک commit در مخزن GitHub ثبت می‌شود.</p></section>
+  <section class="panel connection-panel">
+    <div class="panel-heading"><div><span class="eyebrow">01 / اتصال امن</span><h2>اتصال به مخزن GitHub</h2></div><span class="status-pill" id="connection-status">متصل نشده</span></div>
+    <div class="form-grid three-col">
+      <label>نام کاربری / سازمان<input id="repo-owner" autocomplete="off" placeholder="مثلاً arak-university"></label>
+      <label>نام مخزن<input id="repo-name" autocomplete="off" placeholder="مثلاً cs-association"></label>
+      <label>شاخه (Branch)<input id="repo-branch" autocomplete="off" value="main"></label>
+    </div>
+    <label class="token-label">توکن دسترسی شخصی GitHub <input id="github-token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <div class="connection-actions"><button class="btn btn-primary" id="connect-btn">بررسی اتصال</button><button class="btn btn-ghost" id="disconnect-btn" type="button">پاک‌کردن توکن</button><span class="hint">توکن فقط در حافظه همین زبانه نگهداری می‌شود و در سایت ذخیره نخواهد شد.</span></div>
+    <p class="security-note"><span>◆</span> برای ساخت توکن Fine-grained، فقط همین مخزن را انتخاب کن و مجوز <b>Contents: Read and write</b> بده. نیازی به دسترسی کامل حساب نیست.</p>
+  </section>
+
+  <div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت">
+    <button class="admin-tab active" data-tab="gallery" role="tab" aria-selected="true">▧ <span>گالری تصاویر</span></button>
+    <button class="admin-tab" data-tab="articles" role="tab" aria-selected="false">▤ <span>مقالات</span></button>
+    <button class="admin-tab" data-tab="team" role="tab" aria-selected="false">◉ <span>اعضای انجمن</span></button>
+  </div>
+
+  <section class="panel editor-panel active" id="tab-gallery" role="tabpanel">
+    <div class="panel-heading"><div><span class="eyebrow">02 / Media library</span><h2>افزودن تصویر به گالری</h2><p>تصویر پس از ثبت در مخزن سایت ذخیره و در صفحه گالری نمایش داده می‌شود.</p></div><span class="panel-icon">▧</span></div>
+    <form id="gallery-form" class="editor-form">
+      <div class="form-grid"><label>عنوان تصویر<input name="title" required maxlength="90" placeholder="مثلاً کارگاه هوش مصنوعی"></label><label>دسته‌بندی<input name="category" maxlength="40" placeholder="کارگاه، رویداد، دورهمی…"></label></div>
+      <label class="upload-zone" for="gallery-file"><input id="gallery-file" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><span class="upload-symbol">＋</span><b>تصویر را انتخاب کن</b><small>PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label>
+      <div class="form-end"><span class="hint">پیشنهاد: تصاویر با عرض حداقل ۱۲۰۰ پیکسل</span><button class="btn btn-primary" type="submit">آپلود و انتشار تصویر <span>←</span></button></div>
+    </form>
+  </section>
+
+  <section class="panel editor-panel" id="tab-articles" role="tabpanel" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">03 / Knowledge base</span><h2>انتشار مقاله جدید</h2><p>عنوان، مشخصات و متن مقاله را وارد کن؛ متن با حفظ پاراگراف‌بندی نمایش داده می‌شود.</p></div><span class="panel-icon">▤</span></div>
+    <form id="article-form" class="editor-form">
+      <div class="form-grid"><label>عنوان مقاله<input name="title" required maxlength="120" placeholder="عنوان مقاله"></label><label>نویسنده / واحد<input name="author" maxlength="70" placeholder="مثلاً تحریریه انجمن"></label></div>
+      <div class="form-grid"><label>دسته‌بندی<input name="category" maxlength="40" placeholder="هوش مصنوعی، برنامه‌نویسی…"></label><label>تاریخ انتشار<input name="date" type="date"></label></div>
+      <label>خلاصه مقاله<textarea name="excerpt" rows="2" maxlength="240" placeholder="یک معرفی کوتاه برای کارت مقاله"></textarea></label>
+      <label>متن مقاله<textarea name="body" rows="9" required placeholder="متن کامل مقاله را اینجا بنویس…"></textarea></label>
+      <label class="upload-zone compact" for="article-cover"><input id="article-cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b>تصویر شاخص (اختیاری)</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="article-cover-name">هنوز فایلی انتخاب نشده</span></label>
+      <div class="form-end"><span class="hint">مقاله بلافاصله پس از ثبت روی سایت قابل مشاهده است.</span><button class="btn btn-primary" type="submit">انتشار مقاله <span>←</span></button></div>
+    </form>
+  </section>
+
+  <section class="panel editor-panel" id="tab-team" role="tabpanel" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">04 / Our people</span><h2>افزودن عضو انجمن</h2><p>اطلاعات و تصویر هر عضو را ثبت کن تا در صفحه اعضای انجمن نمایش داده شود.</p></div><span class="panel-icon">◉</span></div>
+    <form id="team-form" class="editor-form">
+      <div class="form-grid"><label>نام و نام خانوادگی<input name="name" required maxlength="80" placeholder="نام عضو"></label><label>سمت در انجمن<input name="role" required maxlength="80" placeholder="مثلاً دبیر انجمن"></label></div>
+      <label>معرفی کوتاه (اختیاری)<textarea name="bio" rows="3" maxlength="260" placeholder="حوزه فعالیت یا توضیح کوتاه درباره عضو"></textarea></label>
+      <label class="upload-zone" for="team-file"><input id="team-file" name="image" type="file" accept="image/png,image/jpeg,image/webp" required><span class="upload-symbol">＋</span><b>تصویر عضو را انتخاب کن</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="team-file-name">هنوز فایلی انتخاب نشده</span></label>
+      <div class="form-end"><span class="hint">برای نمایش بهتر، تصویر پرتره انتخاب کن.</span><button class="btn btn-primary" type="submit">افزودن عضو <span>←</span></button></div>
+    </form>
+  </section>
+  <div class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></div>
+  <p class="admin-footnote">این پنل یک رابط استاتیک است؛ احراز دسترسی و ثبت تغییرات توسط GitHub API انجام می‌شود. از توکن شخصی روی سیستم مطمئن استفاده کن.</p>
+</main>
+</body></html>
