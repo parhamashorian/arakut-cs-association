@@ -16,6 +16,7 @@
   let articleItems = [];
   let teamItems = [];
   let landingData = {};
+  let imageOptimizationMessages = [];
   const feedback = $('#admin-feedback');
 
   const defaultLanding = () => ({
@@ -177,6 +178,57 @@
     return types[extension] || (type === 'video' ? 'video/mp4' : type === 'pdf' ? 'application/pdf' : 'image/jpeg');
   }
 
+  async function optimizeImageFile(file, prefix) {
+    // GIFهای متحرک را بدون تغییر نگه می‌داریم تا انیمیشن حذف نشود.
+    if (!file || file.type === 'image/gif' || /\.gif$/i.test(file.name)) return file;
+    let bitmap = null;
+    try {
+      if ('createImageBitmap' in window) {
+        try { bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+        catch (_) { bitmap = await createImageBitmap(file); }
+      } else {
+        bitmap = await new Promise((resolve, reject) => {
+          const image = new Image();
+          const objectUrl = URL.createObjectURL(file);
+          image.onload = () => { URL.revokeObjectURL(objectUrl); resolve(image); };
+          image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('خواندن تصویر برای بهینه‌سازی ممکن نشد.')); };
+          image.src = objectUrl;
+        });
+      }
+      const maxDimension = prefix === 'member' ? 720 : 1800;
+      const sourceWidth = bitmap.width || bitmap.naturalWidth;
+      const sourceHeight = bitmap.height || bitmap.naturalHeight;
+      if (!sourceWidth || !sourceHeight) return file;
+      const scale = Math.min(1, maxDimension / Math.max(sourceWidth, sourceHeight));
+      const width = Math.max(1, Math.round(sourceWidth * scale));
+      const height = Math.max(1, Math.round(sourceHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d', { alpha: true });
+      if (!context) return file;
+      context.drawImage(bitmap, 0, 0, width, height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+      if (!blob || !blob.size || blob.size >= file.size) return file;
+      const optimized = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', {
+        type: 'image/webp', lastModified: Date.now()
+      });
+      const saved = Math.max(0, Math.round((1 - optimized.size / file.size) * 100));
+      imageOptimizationMessages.push(`${file.name}: ${formatBytes(file.size)} ← ${formatBytes(optimized.size)} (${saved}٪ کاهش)`);
+      return optimized;
+    } catch (_) {
+      // در مرورگرهایی که تبدیل تصویر را پشتیبانی نکنند، فایل اصلی بارگذاری می‌شود.
+      return file;
+    } finally {
+      if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} کیلوبایت`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} مگابایت`;
+  }
+
   async function saveAsset(file, prefix, type) {
     if (!file) return '';
     const limits = { image: 8 * 1024 * 1024, video: 20 * 1024 * 1024, pdf: 20 * 1024 * 1024 };
@@ -192,15 +244,17 @@
     if (file.type && !allowed.includes(file.type)) throw new Error(`فرمت ${labels[type]} پشتیبانی نمی‌شود.`);
 
     const fallbackExtension = { image: 'jpg', video: 'mp4', pdf: 'pdf' }[type] || 'bin';
-    const extension = (file.name.split('.').pop() || fallbackExtension).toLowerCase().replace(/[^a-z0-9]/g, '') || fallbackExtension;
+    const originalExtension = (file.name.split('.').pop() || fallbackExtension).toLowerCase().replace(/[^a-z0-9]/g, '') || fallbackExtension;
     const allowedExtensions = {
       image: ['png', 'jpg', 'jpeg', 'webp', 'gif'], video: ['mp4', 'webm'], pdf: ['pdf']
     }[type] || [];
-    if (!allowedExtensions.includes(extension)) throw new Error(`پسوند فایل ${labels[type]} معتبر نیست.`);
+    if (!allowedExtensions.includes(originalExtension)) throw new Error(`پسوند فایل ${labels[type]} معتبر نیست.`);
 
+    const uploadFile = type === 'image' ? await optimizeImageFile(file, prefix) : file;
+    const extension = uploadFile.type === 'image/webp' ? 'webp' : originalExtension;
     const path = `assets/uploads/${prefix}-${Date.now()}-${slug(file.name.replace(/\.[^.]+$/, ''))}.${extension}`;
-    const content = await fileBase64(file);
-    await putFile(path, content, `افزودن ${labels[type]} ${file.name}`, true);
+    const content = await fileBase64(uploadFile);
+    await putFile(path, content, `افزودن ${labels[type]} ${file.name}${uploadFile !== file ? ' (بهینه‌شده)' : ''}`, true);
     return path;
   }
 
@@ -211,10 +265,12 @@
     button.textContent = 'در حال ذخیره…';
     try {
       ensureConnection();
+      imageOptimizationMessages = [];
       const warning = await operation(new FormData(form));
       if (onSuccess) onSuccess();
       await refreshManagementLists();
-      say(`تغییرات با موفقیت در GitHub ثبت شد.${warning || ''} پس از تکمیل انتشار GitHub Pages در سایت دیده می‌شود.`);
+      const optimizationNote = imageOptimizationMessages.length ? ` بهینه‌سازی تصویر: ${imageOptimizationMessages.join('؛ ')}.` : '';
+      say(`تغییرات با موفقیت در GitHub ثبت شد.${optimizationNote}${warning || ''} پس از تکمیل انتشار GitHub Pages در سایت دیده می‌شود.`);
     } catch (error) {
       say(error.message || 'خطای نامشخص رخ داد.', true);
     } finally {

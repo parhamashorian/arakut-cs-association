@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
+  <script>
+    (function(){try{document.documentElement.dataset.theme=localStorage.getItem('csaaut-theme-v1')==='light'?'light':'dark';}catch(_){document.documentElement.dataset.theme='dark';}})();
+  </script>
+
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d1c">
   <meta name="robots" content="noindex,nofollow"><title>پنل مدیریت | انجمن علمی کامپیوتر</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="styles.css"><script defer src="config.js"></script><script defer src="admin.js"></script>
+  <link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="styles.css"><script defer src="theme.js"></script><script defer src="config.js"></script><script defer src="admin.js"></script>
 </head>
 <body class="admin-body"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-<header class="admin-topbar"><a class="brand" href="index.html"><img src="assets/logo-white.webp" alt="لوگوی انجمن علمی کامپیوتر دانشگاه صنعتی اراک"><span><b>مدیریت انجمن</b><small>دانشگاه صنعتی اراک</small></span></a><a href="index.html" class="back-link">مشاهده وب‌سایت <span>↗</span></a></header>
+<header class="admin-topbar"><a class="brand" href="index.html"><img data-theme-logo data-logo-dark="assets/logo-white.webp" data-logo-light="assets/logo-black.webp" src="assets/logo-white.webp" alt="لوگوی انجمن علمی کامپیوتر دانشگاه صنعتی اراک"><span><b>مدیریت انجمن</b><small>دانشگاه صنعتی اراک</small></span></a><div class="admin-topbar-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="فعال‌سازی حالت روشن"><span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-label">حالت روشن</span></button><a href="index.html" class="back-link">مشاهده وب‌سایت <span>↗</span></a></div></header>
 <main class="admin-wrap">
   <section class="admin-intro"><span class="eyebrow"><i></i> پنل اختصاصی مدیران</span><h1>اتاق کنترل <span class="gradient-text">انجمن</span></h1><p>محتوای سایت را مدیریت کن؛ هر ذخیره، به‌صورت یک commit در مخزن GitHub ثبت می‌شود.</p></section>
   <section class="panel connection-panel">
@@ -65,7 +69,7 @@
     <form id="gallery-form" class="editor-form">
       <input type="hidden" name="editId" id="gallery-edit-id">
       <div class="form-grid"><label>عنوان رسانه<input name="title" required maxlength="90" placeholder="مثلاً کارگاه هوش مصنوعی"></label><label>دسته‌بندی<input name="category" maxlength="40" placeholder="کارگاه، رویداد، منابع…"></label></div>
-      <div class="form-grid"><label>نوع فایل<select name="mediaType" id="gallery-media-type"><option value="image">تصویر</option><option value="video">ویدیو</option><option value="pdf">فایل PDF</option></select></label><label class="upload-zone compact media-file-zone" for="gallery-file"><input id="gallery-file" name="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><b id="gallery-file-prompt">انتخاب تصویر</b><small id="gallery-file-help">PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label></div>
+      <div class="form-grid"><label>نوع فایل<select name="mediaType" id="gallery-media-type"><option value="image">تصویر</option><option value="video">ویدیو</option><option value="pdf">فایل PDF</option></select></label><label class="upload-zone compact media-file-zone" for="gallery-file"><input id="gallery-file" name="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><b id="gallery-file-prompt">انتخاب تصویر</b><small id="gallery-file-help">PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت · بهینه‌سازی خودکار تصاویر · بهینه‌سازی خودکار تصاویر</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label></div>
       <p class="hint edit-file-hint" id="gallery-edit-file-hint" hidden>برای ویرایش عنوان یا دسته‌بندی، انتخاب فایل جدید ضروری نیست. در صورت انتخاب فایل، رسانه قبلی جایگزین می‌شود.</p>
       <div class="form-end"><span class="hint">ویدیو و PDF: حداکثر ۲۰ مگابایت.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="gallery-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="gallery-submit">آپلود و انتشار در گالری <span>←</span></button></div></div>
     </form>
@@ -81,7 +85,7 @@
       <div class="form-grid"><label>دسته‌بندی<input name="category" maxlength="40" placeholder="هوش مصنوعی، برنامه‌نویسی…"></label><label>تاریخ انتشار<input name="date" type="date"></label></div>
       <label>خلاصه مقاله<textarea name="excerpt" rows="2" maxlength="240" placeholder="یک معرفی کوتاه برای کارت مقاله"></textarea></label>
       <label>متن مقاله<textarea name="body" rows="9" required placeholder="متن کامل مقاله را اینجا بنویس…"></textarea></label>
-      <label class="upload-zone compact" for="article-cover"><input id="article-cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b id="article-cover-prompt">تصویر شاخص (اختیاری)</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="article-cover-name">هنوز فایلی انتخاب نشده</span></label>
+      <label class="upload-zone compact" for="article-cover"><input id="article-cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b id="article-cover-prompt">تصویر شاخص (اختیاری)</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت · تبدیل خودکار به WebP · تبدیل خودکار به WebP</small><span class="file-name" id="article-cover-name">هنوز فایلی انتخاب نشده</span></label>
       <label class="inline-check" id="article-remove-cover-wrap" hidden><input type="checkbox" name="removeCover" id="article-remove-cover"> حذف تصویر شاخص فعلی</label>
       <label class="upload-zone compact" for="article-pdf"><input id="article-pdf" name="pdf" type="file" accept="application/pdf,.pdf"><span class="upload-symbol">PDF</span><b id="article-pdf-prompt">ضمیمه PDF (اختیاری)</b><small>فایل PDF · حداکثر ۲۰ مگابایت</small><span class="file-name" id="article-pdf-name">هنوز فایلی انتخاب نشده</span></label>
       <label class="inline-check" id="article-remove-pdf-wrap" hidden><input type="checkbox" name="removePdf" id="article-remove-pdf"> حذف فایل PDF فعلی</label>
@@ -97,9 +101,9 @@
       <input type="hidden" name="editId" id="team-edit-id">
       <div class="form-grid"><label>نام و نام خانوادگی<input name="name" required maxlength="80" placeholder="نام عضو"></label><label>سمت در انجمن<input name="role" required maxlength="80" placeholder="مثلاً دبیر انجمن"></label></div>
       <label>معرفی کوتاه (اختیاری)<textarea name="bio" rows="3" maxlength="260" placeholder="حوزه فعالیت یا توضیح کوتاه درباره عضو"></textarea></label>
-      <label class="upload-zone" for="team-file"><input id="team-file" name="image" type="file" accept="image/png,image/jpeg,image/webp" required><span class="upload-symbol">＋</span><b id="team-file-prompt">تصویر عضو را انتخاب کن</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="team-file-name">هنوز فایلی انتخاب نشده</span></label>
+      <label class="upload-zone" for="team-file"><input id="team-file" name="image" type="file" accept="image/png,image/jpeg,image/webp" required><span class="upload-symbol">＋</span><b id="team-file-prompt">تصویر عضو را انتخاب کن</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت · تبدیل خودکار به WebP · تبدیل خودکار به WebP</small><span class="file-name" id="team-file-name">هنوز فایلی انتخاب نشده</span></label>
       <label class="inline-check" id="team-remove-image-wrap" hidden><input type="checkbox" name="removeImage" id="team-remove-image"> حذف تصویر فعلی عضو</label>
-      <div class="form-end"><span class="hint">برای نمایش بهتر، تصویر مربعی یا پرتره انتخاب کن.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="team-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="team-submit">افزودن عضو <span>←</span></button></div></div>
+      <div class="form-end"><span class="hint">برای نمایش بهتر، تصویر مربعی یا پرتره انتخاب کن. عکس هنگام آپلود به‌صورت خودکار فشرده و در صورت امکان به WebP تبدیل می‌شود. عکس هنگام آپلود به‌صورت خودکار فشرده و در صورت امکان به WebP تبدیل می‌شود.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="team-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="team-submit">افزودن عضو <span>←</span></button></div></div>
     </form>
     <div class="management-divider"></div><div class="management-heading"><div><h3>مدیریت اعضای انجمن</h3><p>اعضای معرفی‌شده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="team">بارگذاری مجدد</button></div>
     <div class="management-list" id="team-management-list"><div class="management-placeholder">برای نمایش اعضا ابتدا به GitHub متصل شو.</div></div>
