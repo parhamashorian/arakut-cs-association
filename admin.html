@@ -22,27 +22,59 @@
   </section>
 
   <div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت">
-    <button class="admin-tab active" data-tab="gallery" role="tab" aria-selected="true" type="button">▧ <span>گالری رسانه</span></button>
+    <button class="admin-tab active" data-tab="landing" role="tab" aria-selected="true" type="button">⌂ <span>صفحه اصلی</span></button>
+    <button class="admin-tab" data-tab="gallery" role="tab" aria-selected="false" type="button">▧ <span>گالری و فایل‌ها</span></button>
     <button class="admin-tab" data-tab="articles" role="tab" aria-selected="false" type="button">▤ <span>مقالات</span></button>
     <button class="admin-tab" data-tab="team" role="tab" aria-selected="false" type="button">◉ <span>اعضای انجمن</span></button>
   </div>
 
-  <section class="panel editor-panel active" id="tab-gallery" role="tabpanel">
-    <div class="panel-heading"><div><span class="eyebrow">02 / Media library</span><h2 id="gallery-form-heading">افزودن عکس یا ویدیو به گالری</h2><p>رسانه در مخزن سایت ذخیره می‌شود و در صفحه گالری قابل مشاهده خواهد بود.</p></div><span class="panel-icon">▧</span></div>
+  <section class="panel editor-panel active" id="tab-landing" role="tabpanel">
+    <div class="panel-heading"><div><span class="eyebrow">02 / Landing page</span><h2>ویرایش صفحه اصلی</h2><p>تیترها، توضیحات، دکمه‌ها و کارت‌های معرفی صفحه اول را بدون کدنویسی تغییر بده.</p></div><span class="panel-icon">⌂</span></div>
+    <form id="landing-form" class="editor-form">
+      <div class="admin-subheading"><h3>بخش اصلی (Hero)</h3><span class="hint">متنی که در ابتدای صفحه دیده می‌شود</span></div>
+      <label>متن کوچک بالای تیتر<input name="heroEyebrow" maxlength="90" required></label>
+      <div class="form-grid"><label>خط اول تیتر<input name="heroTitleLine1" maxlength="90" required></label><label>خط رنگی تیتر<input name="heroTitleAccent" maxlength="90" required></label></div>
+      <label>توضیحات اصلی<textarea name="heroDescription" rows="3" maxlength="500" required></textarea></label>
+      <div class="form-grid"><label>متن دکمه اول<input name="heroButton1Text" maxlength="50" required></label><label>لینک دکمه اول<input name="heroButton1Href" maxlength="180" required placeholder="articles.html"></label></div>
+      <div class="form-grid"><label>متن دکمه دوم<input name="heroButton2Text" maxlength="50" required></label><label>لینک دکمه دوم<input name="heroButton2Href" maxlength="180" required placeholder="contact.html"></label></div>
+      <label>جمله کوتاه زیر دکمه‌ها<input name="heroNote" maxlength="180"></label>
+
+      <div class="management-divider"></div><div class="admin-subheading"><h3>بخش معرفی فعالیت‌ها</h3></div>
+      <label>عنوان کوچک بخش<input name="featuresEyebrow" maxlength="80"></label>
+      <div class="form-grid"><label>ابتدای تیتر بخش<input name="featuresTitle" maxlength="90"></label><label>قسمت رنگی تیتر<input name="featuresAccent" maxlength="90"></label></div>
+      <label>توضیح بخش<textarea name="featuresDescription" rows="2" maxlength="250"></textarea></label>
+      <div class="feature-editor-block"><b>کارت اول</b><div class="form-grid"><label>عنوان<input name="feature1Title" maxlength="70"></label><label>نماد کوتاه<input name="feature1Icon" maxlength="8" placeholder="⌘"></label></div><label>توضیح<textarea name="feature1Description" rows="2" maxlength="220"></textarea></label><label>لینک کارت<input name="feature1Href" maxlength="180"></label></div>
+      <div class="feature-editor-block"><b>کارت دوم</b><div class="form-grid"><label>عنوان<input name="feature2Title" maxlength="70"></label><label>نماد کوتاه<input name="feature2Icon" maxlength="8" placeholder="▧"></label></div><label>توضیح<textarea name="feature2Description" rows="2" maxlength="220"></textarea></label><label>لینک کارت<input name="feature2Href" maxlength="180"></label></div>
+      <div class="feature-editor-block"><b>کارت سوم</b><div class="form-grid"><label>عنوان<input name="feature3Title" maxlength="70"></label><label>نماد کوتاه<input name="feature3Icon" maxlength="8" placeholder="◉"></label></div><label>توضیح<textarea name="feature3Description" rows="2" maxlength="220"></textarea></label><label>لینک کارت<input name="feature3Href" maxlength="180"></label></div>
+
+      <div class="management-divider"></div><div class="admin-subheading"><h3>بخش مقاله‌های تازه</h3></div>
+      <label>عنوان کوچک بخش<input name="latestEyebrow" maxlength="80"></label>
+      <div class="form-grid"><label>ابتدای تیتر<input name="latestTitle" maxlength="80"></label><label>قسمت رنگی تیتر<input name="latestAccent" maxlength="80"></label></div>
+
+      <div class="management-divider"></div><div class="admin-subheading"><h3>دعوت به همکاری در انتهای صفحه</h3></div>
+      <label>عنوان کوچک بخش<input name="ctaEyebrow" maxlength="80"></label>
+      <label>تیتر اصلی<input name="ctaTitle" maxlength="120"></label>
+      <label>توضیحات<textarea name="ctaDescription" rows="2" maxlength="250"></textarea></label>
+      <div class="form-grid"><label>متن دکمه<input name="ctaButtonText" maxlength="60"></label><label>لینک دکمه<input name="ctaButtonHref" maxlength="180" placeholder="contact.html"></label></div>
+      <div class="form-end"><span class="hint">پس از ذخیره و انتشار GitHub Pages، صفحه اصلی با متن‌های جدید نمایش داده می‌شود.</span><button class="btn btn-primary" type="submit" id="landing-submit">ذخیره تغییرات صفحه اصلی <span>←</span></button></div>
+    </form>
+  </section>
+
+  <section class="panel editor-panel" id="tab-gallery" role="tabpanel" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">03 / Media library</span><h2 id="gallery-form-heading">افزودن رسانه به گالری</h2><p>تصویر، ویدیو یا فایل PDF در مخزن سایت ذخیره می‌شود.</p></div><span class="panel-icon">▧</span></div>
     <form id="gallery-form" class="editor-form">
       <input type="hidden" name="editId" id="gallery-edit-id">
-      <div class="form-grid"><label>عنوان رسانه<input name="title" required maxlength="90" placeholder="مثلاً کارگاه هوش مصنوعی"></label><label>دسته‌بندی<input name="category" maxlength="40" placeholder="کارگاه، رویداد، دورهمی…"></label></div>
-      <div class="form-grid"><label>نوع رسانه<select name="mediaType" id="gallery-media-type"><option value="image">تصویر</option><option value="video">ویدیو</option></select></label><label class="upload-zone compact media-file-zone" for="gallery-file"><input id="gallery-file" name="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><b id="gallery-file-prompt">انتخاب تصویر</b><small id="gallery-file-help">PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label></div>
-      <p class="hint edit-file-hint" id="gallery-edit-file-hint" hidden>برای ویرایش عنوان یا دسته‌بندی، انتخاب فایل جدید ضروری نیست. در صورت انتخاب فایل، رسانه قبلی با فایل جدید جایگزین می‌شود.</p>
-      <div class="form-end"><span class="hint">ویدیو: MP4 یا WebM · حداکثر ۲۰ مگابایت</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="gallery-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="gallery-submit">آپلود و انتشار در گالری <span>←</span></button></div></div>
+      <div class="form-grid"><label>عنوان رسانه<input name="title" required maxlength="90" placeholder="مثلاً کارگاه هوش مصنوعی"></label><label>دسته‌بندی<input name="category" maxlength="40" placeholder="کارگاه، رویداد، منابع…"></label></div>
+      <div class="form-grid"><label>نوع فایل<select name="mediaType" id="gallery-media-type"><option value="image">تصویر</option><option value="video">ویدیو</option><option value="pdf">فایل PDF</option></select></label><label class="upload-zone compact media-file-zone" for="gallery-file"><input id="gallery-file" name="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><b id="gallery-file-prompt">انتخاب تصویر</b><small id="gallery-file-help">PNG، JPG، WEBP یا GIF · حداکثر ۸ مگابایت</small><span class="file-name" id="gallery-file-name">هنوز فایلی انتخاب نشده</span></label></div>
+      <p class="hint edit-file-hint" id="gallery-edit-file-hint" hidden>برای ویرایش عنوان یا دسته‌بندی، انتخاب فایل جدید ضروری نیست. در صورت انتخاب فایل، رسانه قبلی جایگزین می‌شود.</p>
+      <div class="form-end"><span class="hint">ویدیو و PDF: حداکثر ۲۰ مگابایت.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="gallery-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="gallery-submit">آپلود و انتشار در گالری <span>←</span></button></div></div>
     </form>
-    <div class="management-divider"></div>
-    <div class="management-heading"><div><h3>مدیریت گالری</h3><p>رسانه‌های منتشرشده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="gallery">بارگذاری مجدد</button></div>
+    <div class="management-divider"></div><div class="management-heading"><div><h3>مدیریت گالری و فایل‌ها</h3><p>رسانه‌های منتشرشده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="gallery">بارگذاری مجدد</button></div>
     <div class="management-list" id="gallery-management-list"><div class="management-placeholder">برای نمایش رسانه‌ها ابتدا به GitHub متصل شو.</div></div>
   </section>
 
   <section class="panel editor-panel" id="tab-articles" role="tabpanel" hidden>
-    <div class="panel-heading"><div><span class="eyebrow">03 / Knowledge base</span><h2 id="article-form-heading">انتشار مقاله جدید</h2><p>عنوان، مشخصات و متن مقاله را وارد کن؛ متن با حفظ پاراگراف‌بندی نمایش داده می‌شود.</p></div><span class="panel-icon">▤</span></div>
+    <div class="panel-heading"><div><span class="eyebrow">04 / Knowledge base</span><h2 id="article-form-heading">انتشار مقاله جدید</h2><p>عنوان، مشخصات، متن مقاله و فایل PDF ضمیمه را ثبت کن.</p></div><span class="panel-icon">▤</span></div>
     <form id="article-form" class="editor-form">
       <input type="hidden" name="editId" id="article-edit-id">
       <div class="form-grid"><label>عنوان مقاله<input name="title" required maxlength="120" placeholder="عنوان مقاله"></label><label>نویسنده / واحد<input name="author" maxlength="70" placeholder="مثلاً تحریریه انجمن"></label></div>
@@ -51,23 +83,29 @@
       <label>متن مقاله<textarea name="body" rows="9" required placeholder="متن کامل مقاله را اینجا بنویس…"></textarea></label>
       <label class="upload-zone compact" for="article-cover"><input id="article-cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b id="article-cover-prompt">تصویر شاخص (اختیاری)</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="article-cover-name">هنوز فایلی انتخاب نشده</span></label>
       <label class="inline-check" id="article-remove-cover-wrap" hidden><input type="checkbox" name="removeCover" id="article-remove-cover"> حذف تصویر شاخص فعلی</label>
-      <div class="form-end"><span class="hint">در حالت ویرایش، فایل تصویر اختیاری است.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="article-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="article-submit">انتشار مقاله <span>←</span></button></div></div>
+      <label class="upload-zone compact" for="article-pdf"><input id="article-pdf" name="pdf" type="file" accept="application/pdf,.pdf"><span class="upload-symbol">PDF</span><b id="article-pdf-prompt">ضمیمه PDF (اختیاری)</b><small>فایل PDF · حداکثر ۲۰ مگابایت</small><span class="file-name" id="article-pdf-name">هنوز فایلی انتخاب نشده</span></label>
+      <label class="inline-check" id="article-remove-pdf-wrap" hidden><input type="checkbox" name="removePdf" id="article-remove-pdf"> حذف فایل PDF فعلی</label>
+      <div class="form-end"><span class="hint">در حالت ویرایش، تصویر شاخص و PDF اختیاری هستند.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="article-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="article-submit">انتشار مقاله <span>←</span></button></div></div>
     </form>
-    <div class="management-divider"></div>
-    <div class="management-heading"><div><h3>مدیریت مقالات</h3><p>مقاله‌های منتشرشده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="articles">بارگذاری مجدد</button></div>
+    <div class="management-divider"></div><div class="management-heading"><div><h3>مدیریت مقالات</h3><p>مقاله‌های منتشرشده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="articles">بارگذاری مجدد</button></div>
     <div class="management-list" id="article-management-list"><div class="management-placeholder">برای نمایش مقالات ابتدا به GitHub متصل شو.</div></div>
   </section>
 
   <section class="panel editor-panel" id="tab-team" role="tabpanel" hidden>
-    <div class="panel-heading"><div><span class="eyebrow">04 / Our people</span><h2>افزودن عضو انجمن</h2><p>اطلاعات و تصویر هر عضو را ثبت کن تا در صفحه اعضای انجمن نمایش داده شود.</p></div><span class="panel-icon">◉</span></div>
+    <div class="panel-heading"><div><span class="eyebrow">05 / Our people</span><h2 id="team-form-heading">افزودن عضو انجمن</h2><p>اطلاعات و تصویر اعضا را ثبت یا ویرایش کن.</p></div><span class="panel-icon">◉</span></div>
     <form id="team-form" class="editor-form">
+      <input type="hidden" name="editId" id="team-edit-id">
       <div class="form-grid"><label>نام و نام خانوادگی<input name="name" required maxlength="80" placeholder="نام عضو"></label><label>سمت در انجمن<input name="role" required maxlength="80" placeholder="مثلاً دبیر انجمن"></label></div>
       <label>معرفی کوتاه (اختیاری)<textarea name="bio" rows="3" maxlength="260" placeholder="حوزه فعالیت یا توضیح کوتاه درباره عضو"></textarea></label>
-      <label class="upload-zone" for="team-file"><input id="team-file" name="image" type="file" accept="image/png,image/jpeg,image/webp" required><span class="upload-symbol">＋</span><b>تصویر عضو را انتخاب کن</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="team-file-name">هنوز فایلی انتخاب نشده</span></label>
-      <div class="form-end"><span class="hint">برای نمایش بهتر، تصویر پرتره انتخاب کن.</span><button class="btn btn-primary" type="submit">افزودن عضو <span>←</span></button></div>
+      <label class="upload-zone" for="team-file"><input id="team-file" name="image" type="file" accept="image/png,image/jpeg,image/webp" required><span class="upload-symbol">＋</span><b id="team-file-prompt">تصویر عضو را انتخاب کن</b><small>PNG، JPG یا WEBP · حداکثر ۸ مگابایت</small><span class="file-name" id="team-file-name">هنوز فایلی انتخاب نشده</span></label>
+      <label class="inline-check" id="team-remove-image-wrap" hidden><input type="checkbox" name="removeImage" id="team-remove-image"> حذف تصویر فعلی عضو</label>
+      <div class="form-end"><span class="hint">برای نمایش بهتر، تصویر مربعی یا پرتره انتخاب کن.</span><div class="form-actions"><button class="btn btn-ghost" type="button" id="team-cancel-edit" hidden>لغو ویرایش</button><button class="btn btn-primary" type="submit" id="team-submit">افزودن عضو <span>←</span></button></div></div>
     </form>
+    <div class="management-divider"></div><div class="management-heading"><div><h3>مدیریت اعضای انجمن</h3><p>اعضای معرفی‌شده را ویرایش یا حذف کن.</p></div><button class="btn btn-ghost btn-small" type="button" data-refresh="team">بارگذاری مجدد</button></div>
+    <div class="management-list" id="team-management-list"><div class="management-placeholder">برای نمایش اعضا ابتدا به GitHub متصل شو.</div></div>
   </section>
+
   <div class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></div>
-  <p class="admin-footnote">این پنل یک رابط استاتیک است؛ احراز دسترسی و ثبت تغییرات توسط GitHub API انجام می‌شود. از توکن شخصی فقط روی دستگاه قابل اعتماد استفاده کن.</p>
+  <p class="admin-footnote">این پنل یک رابط استاتیک است؛ احراز دسترسی و ثبت تغییرات توسط GitHub API انجام می‌شود. از توکن شخصی فقط روی دستگاه قابل اعتماد استفاده کن. همه فایل‌ها و محتوا در مخزن عمومی قابل مشاهده خواهند بود.</p>
 </main>
 </body></html>

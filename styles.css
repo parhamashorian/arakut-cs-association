@@ -44,3 +44,28 @@
 @media(max-width:460px){.management-item{grid-template-columns:72px minmax(0,1fr);padding:9px}.management-thumb{width:72px;height:64px}.management-item-actions{justify-content:flex-start}.management-item-actions .btn{flex:1}.gallery-video{height:210px}}
 .editor-form select,.form-grid select{width:100%;margin-top:7px;padding:12px 14px;border:1px solid rgba(140,173,216,.18);background:rgba(6,13,28,.76);color:var(--text);border-radius:12px;outline:none;font:inherit;font-size:12px}
 .editor-form select:focus,.form-grid select:focus{border-color:rgba(99,237,206,.55)}
+
+/* پنل ارتقایافته: مدیریت لندینگ، اعضا و فایل‌های PDF */
+.admin-subheading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:3px}
+.admin-subheading h3{margin:0;color:#e5f0ff;font-size:14px}
+.feature-editor-block{display:grid;gap:12px;padding:17px;border:1px solid rgba(127,175,218,.18);background:rgba(5,13,28,.26);border-radius:15px}
+.feature-editor-block>b{font-size:12px;color:var(--mint)}
+.team-management-item .member-management-thumb{object-position:center 25%}
+.article-card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pdf-link-mini{font-size:10px;color:var(--mint);border:1px solid rgba(99,237,206,.22);padding:5px 9px;border-radius:8px;white-space:nowrap}
+.article-pdf-download{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px;margin:0 0 24px;border:1px solid rgba(99,237,206,.2);background:rgba(99,237,206,.055);border-radius:15px}
+.article-pdf-download>div{display:grid;gap:4px}
+.article-pdf-download strong{font-size:13px;color:#e7f2ff}
+.article-pdf-download span{font-size:11px;color:var(--muted)}
+.article-detail-cover{width:100%;max-height:430px;object-fit:cover;border-radius:16px;margin-bottom:24px}
+.pdf-gallery-tile{min-height:255px;display:flex;align-items:center;gap:18px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(19,30,55,.88),rgba(12,19,37,.94));}
+.pdf-gallery-icon{flex:0 0 86px;height:104px;display:grid;place-items:center;border-radius:14px;background:rgba(99,237,206,.09);border:1px solid rgba(99,237,206,.2);color:var(--mint);font-size:22px;font-weight:800;letter-spacing:1px}
+.pdf-gallery-content{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.pdf-gallery-content strong{font-size:15px;color:#edf5ff;overflow-wrap:anywhere}
+.pdf-gallery-content>span{font-size:11px;color:var(--muted)}
+.pdf-gallery-content .btn{font-size:11px;padding:9px 13px}
+.home-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.home-cta h3{font-size:22px;margin:8px 0}
+.home-cta p{margin:0}
+@media(max-width:700px){.admin-subheading{align-items:flex-start;flex-direction:column}.article-pdf-download{align-items:flex-start;flex-direction:column}.pdf-gallery-tile{min-height:0;padding:17px;gap:13px}.pdf-gallery-icon{flex-basis:65px;height:82px;font-size:18px}}
+@media(max-width:460px){.feature-editor-block{padding:13px}.home-cta{align-items:flex-start}.home-cta .btn{width:100%;justify-content:center}.pdf-gallery-content .btn{width:100%;justify-content:center}}
