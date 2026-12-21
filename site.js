@@ -38,12 +38,21 @@
   window.refreshThemeUI?.();
   const main = document.getElementById('main-content');
   const empty = (symbol, title, description) => `<div class="empty-state"><div class="empty-symbol">${symbol}</div><h3>${title}</h3><p>${description}</p><p style="margin-top:12px"><a href="admin.html">ورود مدیر برای افزودن محتوا ↗</a></p></div>`;
+  // Revalidate JSON using the browser's HTTP cache instead of forcing a new URL.
+  // The previous Date.now() query parameter bypassed browser/CDN caching on every visit.
+  const pageDataCache = new Map();
   async function getData(file) {
+    if (pageDataCache.has(file)) return pageDataCache.get(file);
     try {
-      const response = await fetch(`data/${file}?v=${Date.now()}`);
-      if (!response.ok) throw new Error('not found');
+      const response = await fetch(`data/${file}`, {
+        cache: 'no-cache',
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error(`دریافت ${file} ناموفق بود`);
       const data = await response.json();
-      return Array.isArray(data) ? data : [];
+      const normalized = Array.isArray(data) ? data : [];
+      pageDataCache.set(file, normalized);
+      return normalized;
     } catch (_) { return []; }
   }
   const defaultLanding = {
